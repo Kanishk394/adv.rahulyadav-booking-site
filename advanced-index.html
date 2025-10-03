@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advocate Rahul Yadav - Premier Legal Services</title>
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader">
+            <div class="scale-of-justice">
+                <i class="fas fa-balance-scale"></i>
+            </div>
+            <p>Loading Excellence...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-balance-scale"></i>
+                <span>Advocate Rahul Yadav</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#testimonials" class="nav-link">Testimonials</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="advanced-booking.html" class="nav-cta">Book Consultation</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg">
+            <img src="hero image.jpeg" alt="Advocate Rahul Yadav" class="hero-image">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">Excellence in</span>
+                    <span class="title-line highlight">Legal Practice</span>
+                </h1>
+                <p class="hero-subtitle">Trusted legal expertise with over a decade of successful representation</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="100">0</span>
+                        <span class="stat-label">Cases Won</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="5">0</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" data-count="98">0</span>
+                        <span class="stat-label">Success Rate %</span>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <a href="advanced-booking.html" class="btn btn-primary">
+                        <span>Schedule Consultation</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="https://wa.me/919990631138" target="_blank" class="btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp Now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Dedicated to Justice & Excellence</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="profile-slider">
+                        <img src="profile image.jpeg" alt="Advocate Rahul Yadav" class="profile-slide active" id="slide1">
+                        <img src="profile image 2.jpeg" alt="Advocate Rahul Yadav" class="profile-slide" id="slide2">
+                        <button class="slide-btn next-btn" onclick="nextSlide()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="slide-btn prev-btn" onclick="prevSlide()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    </div>
+                    <div class="experience-badge">
+                        <span class="badge-number">5+</span>
+                        <span class="badge-text">Years</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <p class="about-intro">With over 5 years of distinguished legal practice, I have built a reputation for delivering exceptional results and unwavering commitment to my clients.</p>
+                    <div class="expertise-grid">
+                        <div class="expertise-item">
+                            <i class="fas fa-certificate"></i>
+                            <div>
+                                <h4>Certified Excellence</h4>
+                                <p>Bar Council certified with specialized training</p>
+                            </div>
+                        </div>
+                        <div class="expertise-item">
+                            <i class="fas fa-trophy"></i>
+                            <div>
+                                <h4>Award Winner</h4>
+                                <p>Recognized for outstanding legal service</p>
+                            </div>
+                        </div>
+                        <div class="expertise-item">
+                            <i class="fas fa-handshake"></i>
+                            <div>
+                                <h4>Client First</h4>
+                                <p>Personalized approach to every case</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Legal Services</span>
+                <h2 class="section-title">Comprehensive Legal Solutions</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-service="consultation">
+                    <div class="service-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Legal Consultation</h3>
+                    <p>Expert legal advice tailored to your specific needs and circumstances</p>
+                    <ul class="service-features">
+                        <li>Initial case assessment</li>
+                        <li>Legal strategy planning</li>
+                        <li>Risk analysis</li>
+                    </ul>
+                    <div class="service-price">₹2,000/hour</div>
+                    <a href="advanced-booking.html?service=consultation" class="service-btn">Book Now</a>
+                </div>
+                <div class="service-card featured" data-service="document">
+                    <div class="featured-badge">Most Popular</div>
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Document Drafting</h3>
+                    <p>Professional legal document preparation with attention to detail</p>
+                    <ul class="service-features">
+                        <li>Contract drafting</li>
+                        <li>Legal agreements</li>
+                        <li>Document review</li>
+                    </ul>
+                    <div class="service-price">₹5,000+</div>
+                    <a href="advanced-booking.html?service=document" class="service-btn">Book Now</a>
+                </div>
+                <div class="service-card" data-service="court">
+                    <div class="service-icon">
+                        <i class="fas fa-gavel"></i>
+                    </div>
+                    <h3>Court Representation</h3>
+                    <p>Skilled advocacy and representation in all court proceedings</p>
+                    <ul class="service-features">
+                        <li>Trial representation</li>
+                        <li>Appeal proceedings</li>
+                        <li>Case preparation</li>
+                    </ul>
+                    <div class="service-price">₹10,000+</div>
+                    <a href="advanced-booking.html?service=court" class="service-btn">Book Now</a>
+                </div>
+                <div class="service-card" data-service="advisory">
+                    <div class="service-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Legal Advisory</h3>
+                    <p>Ongoing legal guidance for businesses and individuals</p>
+                    <ul class="service-features">
+                        <li>Monthly retainer</li>
+                        <li>24/7 support</li>
+                        <li>Compliance guidance</li>
+                    </ul>
+                    <div class="service-price">₹15,000/month</div>
+                    <a href="advanced-booking.html?service=advisory" class="service-btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Client Reviews</span>
+                <h2 class="section-title">What Clients Say</h2>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card active">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Exceptional legal expertise and dedication. Rahul sir handled my property case with utmost professionalism."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Priya Sharma</h4>
+                                <span>Business Owner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Outstanding representation in court. His strategic approach won my case against all odds."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Amit Kumar</h4>
+                                <span>Engineer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"Highly recommended! Professional, knowledgeable, and always available when needed."</p>
+                        <div class="testimonial-author">
+                            <div class="author-info">
+                                <h4>Rajesh Gupta</h4>
+                                <span>Entrepreneur</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-nav">
+                <button class="nav-dot active" data-slide="0"></button>
+                <button class="nav-dot" data-slide="1"></button>
+                <button class="nav-dot" data-slide="2"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Get in Touch</h2>
+                    <p>Ready to discuss your legal needs? Contact me today for a consultation.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Call Directly</h4>
+                                <p>+91 9990631138</p>
+                                <a href="tel:+919990631138" class="method-link">Call Now</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>WhatsApp Chat</h4>
+                                <p>Quick responses guaranteed</p>
+                                <a href="https://wa.me/919990631138" target="_blank" class="method-link">Chat Now</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Visit Office</h4>
+                                <p>B1-27D, Galaxy Blue Sapphire Sector-4, Greater Noida West</p>
+                                <a href="https://maps.app.goo.gl/ygUy1pjjpiGrbetJ9?g_st=ipc" target="_blank" class="method-link">View Location</a>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="method-info">
+                                <h4>Schedule Meeting</h4>
+                                <p>Book online consultation</p>
+                                <a href="advanced-booking.html" class="method-link">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="quickContactForm">
+                        <h3>Quick Contact</h3>
+                        <div class="form-row">
+                            <input type="text" placeholder="Your Name" required>
+                            <input type="tel" placeholder="Phone Number" required>
+                        </div>
+                        <input type="email" placeholder="Email Address">
+                        <select required>
+                            <option value="">Select Service</option>
+                            <option value="consultation">Legal Consultation</option>
+                            <option value="document">Document Drafting</option>
+                            <option value="court">Court Representation</option>
+                            <option value="advisory">Legal Advisory</option>
+                        </select>
+                        <textarea placeholder="Brief description of your legal matter" rows="4"></textarea>
+                        <button type="submit" class="submit-btn">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-balance-scale"></i>
+                        <span>Advocate Rahul Yadav</span>
+                    </div>
+                    <p>Committed to delivering exceptional legal services with integrity and excellence.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/rahul_sikandar?s=11" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/919990631138" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="advanced-booking.html">Book Consultation</a></li>
+                        <li><a href="admin.html">Admin Panel</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal Services</h4>
+                    <ul>
+                        <li><a href="#">Civil Law</a></li>
+                        <li><a href="#">Criminal Law</a></li>
+                        <li><a href="#">Corporate Law</a></li>
+                        <li><a href="#">Family Law</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="footer-contact">
+                        <p><i class="fas fa-phone"></i> +91 9990631138</p>
+                        <p><i class="fas fa-envelope"></i> adv.rahulyadav00@gmail.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <a href="https://maps.app.goo.gl/ygUy1pjjpiGrbetJ9?g_st=ipc" target="_blank" style="color: #adb5bd; text-decoration: none;">B1-27D, Galaxy Blue Sapphire Sector-4, Greater Noida West, Gautam Buddh Nagar, U.P. 201306</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Advocate Rahul Yadav. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919990631138" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-text">Chat with us</span>
+        </a>
+    </div>
+
+    <!-- Back to Top -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="advanced-script.js"></script>
+</body>
+</html>

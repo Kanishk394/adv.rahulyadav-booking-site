@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Consultation - Advocate Rahul Yadav</title>
+    <link rel="stylesheet" href="advanced-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .booking-hero {
+            background: var(--gradient-primary);
+            padding: 120px 0 80px;
+            text-align: center;
+            color: var(--white);
+        }
+        
+        .booking-container {
+            max-width: 800px;
+            margin: -60px auto 80px;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .booking-header {
+            background: var(--accent-color);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .booking-form {
+            padding: 2.5rem;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            font-weight: bold;
+            transition: var(--transition);
+        }
+        
+        .step.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .step.completed {
+            background: #28a745;
+            color: var(--white);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+        
+        .service-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .service-option {
+            padding: 1.5rem;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+        
+        .service-option:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .service-option.selected {
+            border-color: var(--primary-color);
+            background: rgba(212, 175, 55, 0.1);
+        }
+        
+        .service-option i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .service-option h4 {
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .service-option .price {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 1rem;
+        }
+        
+        .time-slot {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: var(--border-radius);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .time-slot:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .time-slot.selected {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+        
+        .time-slot.unavailable {
+            background: #f8f9fa;
+            color: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .btn-nav {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-prev {
+            background: #6c757d;
+            color: var(--white);
+        }
+        
+        .btn-next {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .btn-nav:hover {
+            transform: translateY(-2px);
+        }
+        
+        .booking-summary {
+            background: var(--accent-color);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            border-top: 1px solid #dee2e6;
+            padding-top: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid,
+            .service-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-slots {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-balance-scale"></i>
+                <span>Advocate Rahul Yadav</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="advanced-index.html" class="nav-link">Home</a></li>
+                <li><a href="advanced-index.html#about" class="nav-link">About</a></li>
+                <li><a href="advanced-index.html#services" class="nav-link">Services</a></li>
+                <li><a href="advanced-index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Booking Hero -->
+    <section class="booking-hero">
+        <div class="container">
+            <h1>Book Your Legal Consultation</h1>
+            <p>Schedule a meeting with Advocate Rahul Yadav</p>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <div class="booking-container">
+        <div class="booking-header">
+            <h2>Schedule Consultation</h2>
+            <p>Fill in the details to book your appointment</p>
+        </div>
+        
+        <div class="booking-form">
+            <div class="step-indicator">
+                <div class="step active" data-step="1">1</div>
+                <div class="step" data-step="2">2</div>
+                <div class="step" data-step="3">3</div>
+                <div class="step" data-step="4">4</div>
+            </div>
+
+            <form id="advancedBookingForm">
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" data-step="1">
+                    <h3>Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">First Name *</label>
+                            <input type="text" class="form-input" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name *</label>
+                            <input type="text" class="form-input" name="lastName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-input" name="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" name="email">
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-input" name="address" placeholder="Your address">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Service Selection -->
+                <div class="form-step" data-step="2">
+                    <h3>Select Service</h3>
+                    <div class="service-options">
+                        <div class="service-option" data-service="consultation" data-price="2000">
+                            <i class="fas fa-comments"></i>
+                            <h4>Legal Consultation</h4>
+                            <p>Expert legal advice</p>
+                            <div class="price">₹2,000/hour</div>
+                        </div>
+                        <div class="service-option" data-service="document" data-price="5000">
+                            <i class="fas fa-file-contract"></i>
+                            <h4>Document Drafting</h4>
+                            <p>Professional documents</p>
+                            <div class="price">₹5,000+</div>
+                        </div>
+                        <div class="service-option" data-service="court" data-price="10000">
+                            <i class="fas fa-gavel"></i>
+                            <h4>Court Representation</h4>
+                            <p>Skilled advocacy</p>
+                            <div class="price">₹10,000+</div>
+                        </div>
+                        <div class="service-option" data-service="advisory" data-price="15000">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>Legal Advisory</h4>
+                            <p>Ongoing guidance</p>
+                            <div class="price">₹15,000/month</div>
+                        </div>
+                    </div>
+                    <input type="hidden" name="service" id="selectedService">
+                    <input type="hidden" name="servicePrice" id="selectedPrice">
+                </div>
+
+                <!-- Step 3: Date & Time -->
+                <div class="form-step" data-step="3">
+                    <h3>Select Date & Time</h3>
+                    <div class="form-group">
+                        <label class="form-label">Preferred Date *</label>
+                        <input type="date" class="form-input" name="date" id="bookingDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Available Time Slots</label>
+                        <div class="time-slots" id="timeSlots">
+                            <div class="time-slot" data-time="09:00">09:00 AM</div>
+                            <div class="time-slot" data-time="10:00">10:00 AM</div>
+                            <div class="time-slot" data-time="11:00">11:00 AM</div>
+                            <div class="time-slot" data-time="12:00">12:00 PM</div>
+                            <div class="time-slot" data-time="14:00">02:00 PM</div>
+                            <div class="time-slot" data-time="15:00">03:00 PM</div>
+                            <div class="time-slot" data-time="16:00">04:00 PM</div>
+                            <div class="time-slot" data-time="17:00">05:00 PM</div>
+                        </div>
+                        <input type="hidden" name="time" id="selectedTime">
+                    </div>
+                </div>
+
+                <!-- Step 4: Case Details & Confirmation -->
+                <div class="form-step" data-step="4">
+                    <h3>Case Details & Confirmation</h3>
+                    <div class="form-group">
+                        <label class="form-label">Case Description *</label>
+                        <textarea class="form-input" name="description" rows="4" placeholder="Please provide details about your legal matter..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Urgency Level</label>
+                        <select class="form-input" name="urgency">
+                            <option value="normal">Normal</option>
+                            <option value="urgent">Urgent</option>
+                            <option value="emergency">Emergency</option>
+                        </select>
+                    </div>
+                    
+                    <div class="booking-summary">
+                        <h4>Booking Summary</h4>
+                        <div class="summary-item">
+                            <span>Name:</span>
+                            <span id="summaryName">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Service:</span>
+                            <span id="summaryService">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Date:</span>
+                            <span id="summaryDate">-</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Time:</span>
+                            <span id="summaryTime">-</span>
+                        </div>
+                        <div class="summary-item summary-total">
+                            <span>Estimated Fee:</span>
+                            <span id="summaryPrice">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="form-navigation">
+                    <button type="button" class="btn-nav btn-prev" id="prevBtn" style="display: none;">
+                        <i class="fas fa-arrow-left"></i> Previous
+                    </button>
+                    <button type="button" class="btn-nav btn-next" id="nextBtn">
+                        Next <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button type="submit" class="btn-nav btn-next" id="submitBtn" style="display: none;">
+                        <i class="fas fa-calendar-check"></i> Book Consultation
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 10000; backdrop-filter: blur(5px);">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 3rem; border-radius: 15px; text-align: center; max-width: 500px; width: 90%; box-shadow: var(--shadow-heavy);">
+            <div style="width: 80px; height: 80px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                <i class="fas fa-check" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem; color: var(--text-dark);">Booking Confirmed!</h3>
+            <p style="margin-bottom: 2rem; color: var(--text-light);">Your consultation has been booked successfully. We will contact you soon to confirm the details.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button onclick="closeModal()" style="background: var(--primary-color); color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    Close
+                </button>
+                <a href="https://wa.me/919990631138" target="_blank" style="background: var(--whatsapp); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/919990631138" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-text">Need Help?</span>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="advanced-booking.js"></script>
+</body>
+</html>
